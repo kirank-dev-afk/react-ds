@@ -1,26 +1,127 @@
 .m-section{
-    height: 100vh;
-    width: 100vw;
+    min-height: 100vh;
+    width: 100%;
     display: block;
+    background-color: #000000;
+    color: #ffffff;
+    font-family: "Raleway", sans-serif;
+    padding-bottom: 40px;
 }
 .m-hero img{
     height: 200px;
 }
+.m-header{
+    padding-left: 20px;
+}
+.m-meta{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+.m-type-badge{
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 14px;
+    background-color: red;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+.m-rating-badge{
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 14px;
+    background-color: rgba(0, 0, 0, 0.75);
+    border: 1px solid rgba(34, 197, 94, 0.6);
+    color: #22c55e;
+    font-size: 13px;
+    font-weight: 600;
+}
+.m-title{
+    color: #ffffff;
+    font-size: 56px;
+    margin: 0;
+}
+.back-btn{
+    align-self: flex-start;
+    margin-left: 20px;
+    margin-bottom: 20px;
+    background-color: rgba(0, 0, 0, 0.7);
+    color: #ffffff;
+    border: 1px solid #555;
+    border-radius: 20px;
+    padding: 8px 16px;
+    font-size: 16px;
+    cursor: pointer;
+}
+.back-btn:hover{
+    background-color: red;
+    border-color: red;
+}
+.spcl{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
 .spcl img{
-    height: 40px;
-    
+    height: 36px;
 }
 .spcl button{
     background: none;
     border: none;
     height: 50px;
-    padding-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #ffffff;
+    cursor: pointer;
+}
+.spcl button.active-icon{
+    background-color: red;
+    border-radius: 8px;
+}
+.like-count{
+    font-size: 18px;
+    color: #ffffff;
 }
 .m-hero{
-    background: linear-gradient(to top,rgb(0,0,0,1.0),rgba(0,0,0,0.1 )) ,url("../assets/huntercover.jpg");
-    padding-top: 100px;
-    padding-bottom: 100px;
+    position: relative;
+    overflow: hidden;
+    background-color: #000000;
+    min-height: 420px;
+    padding-top: 32px;
+    padding-bottom: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.m-hero-bg{
+    position: absolute;
+    inset: 0;
     background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    filter: blur(8px) brightness(0.88);
+    transform: scale(1.08);
+    z-index: 0;
+}
+.m-hero::after{
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 55%;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.75) 60%, #000000 100%);
+    z-index: 1;
+    pointer-events: none;
+}
+.m-hero > *:not(.m-hero-bg){
+    position: relative;
+    z-index: 2;
 }
 .m-hero-button{
     display: flex;
@@ -33,30 +134,86 @@
 .ply{
     background: none;
     background-color: red;
+    color: white;
     border: none;
-    padding: 12px;
-    width: 100px;
+    padding: 12px 24px;
+    min-width: 110px;
     border-radius: 12px;
-     font-family: "Raleway", sans-serif;
-    font-size: 35px;
-
+    font-family: "Raleway", sans-serif;
+    font-size: 28px;
+    cursor: pointer;
+}
+.player-box{
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    background-color: #000000;
+}
+.movie-player{
+    width: 100%;
+    max-width: 1160px;
+    height: 640px;
+    max-height: 80vh;
+    border: none;
+    border-radius: 12px;
+    background-color: #111111;
+}
+.no-video{
+    color: #aaaaaa;
+    font-size: 18px;
+}
+.episodes-section{
+    padding: 16px 20px 0;
+}
+.episodes-section h2{
+    margin: 0 0 12px;
+    font-size: 22px;
+    color: #ffffff;
+}
+.episodes-list{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.episode-btn{
+    background-color: #181818;
+    color: #ffffff;
+    border: 1px solid #444;
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-size: 15px;
+    cursor: pointer;
+}
+.episode-btn:hover,
+.episode-btn.active{
+    background-color: red;
+    border-color: red;
 }
 .content{
     display: flex;
     color: white;
-    padding-left: 20px;
-    padding-right: 20px;
-    gap: 12px;
+    padding: 20px;
+    gap: 24px;
     justify-content: space-between;
 }
 .side1{
-    font-size: 50px;
+    font-size: 22px;
+    line-height: 1.5;
     width: 60%;
 }
-.side2 p{
-    font-size: 45px;
-
+.side2{
+    width: 35%;
 }
-.side h1{
+.side2 p{
     font-size: 20px;
+    color: #cccccc;
+}
+.side2 .rating-text{
+    color: #22c55e;
+    font-weight: 600;
+}
+.side2 h1{
+    font-size: 20px;
+    text-transform: uppercase;
+    color: #ffffff;
 }

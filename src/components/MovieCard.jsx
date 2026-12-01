@@ -1,29 +1,81 @@
-import React from 'react'
-import onepiece from "../assets/1.jpg"
-import blackclover from"../assets/black.jpg"
-import bleach from"../assets/bleach.jpg"
-import jojo from "../assets/jojo.jpg"
-import dragonball from"../assets/dra.jpg"
-import hunterxhunter from"../assets/hunter.jpg"
-import dan from"../assets/images.jpg"
-import juju from"../assets/juju.webp"
-import './moviecard.css';
 
-function MovieCard({Mtitle}) {
+import { useNavigate } from 'react-router-dom';
+import { formatRating } from '../utils/formatRating';
+import './Moviecard.css';
+
+function MovieCard({
+  movies = [],
+  title = "treanding",
+  emptyMessage = "",
+  myListIds = [],
+  onToggleMyList,
+  onSelectMovie,
+}) {
+  const navigate = useNavigate();
+
+  function handleWatch(item, autoPlay = false) {
+    if (onSelectMovie) {
+      onSelectMovie(item, autoPlay);
+    } else if (item?._id) {
+      navigate(`/movies/${item._id}`, { state: { movie: item, autoPlay } });
+    } else {
+      navigate("/movies", { state: { movie: item, autoPlay } });
+    }
+  }
+
   return (
    <div>
     <div className="movieso">
-      <h1>{Mtitle}</h1>
-      <div className="list">
-        <img src={onepiece} alt="" />
-        <img src={blackclover} alt="" />
-        <img src={bleach} alt="" />
-        <img src={jojo} alt="" />
-        <img src={dragonball} alt="" />
-         <img src={hunterxhunter} alt="" />
-         <img src={dan} alt="" />
-         <img src={juju} alt="" />
-      </div>
+      <h1 className="title">{title}</h1>
+      
+      {movies.length === 0 && emptyMessage ? (
+        <p className="empty-state">{emptyMessage}</p>
+      ) : (
+        <div className="list">
+          {movies.map((item) => {
+            const itemId = item._id || item.id || item.name;
+            const inList = myListIds.includes(itemId);
+            const ratingText = formatRating(item.rating) || "5/10";
+            return (
+              <div key={itemId} className="movie-item">
+                <span className="rating-badge" aria-label={`Rating ${ratingText}`}>
+                  ★ {ratingText}
+                </span>
+                <img
+                  src={item.poster}
+                  alt={item.name || "Movie poster"}
+                  title={item.name || ""}
+                  onClick={() => handleWatch(item, false)}
+                />
+                <button
+                  type="button"
+                  className="watch-btn"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleWatch(item, true);
+                  }}
+                >
+                  ▶ Watch
+                </button>
+                {onToggleMyList && (
+                  <button
+                    type="button"
+                    className={`mylist-btn ${inList ? "added" : ""}`}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onToggleMyList(item);
+                    }}
+                    title={inList ? "Remove from My List" : "Add to My List"}
+                    aria-label={inList ? "Remove from My List" : "Add to My List"}
+                  >
+                    {inList ? "✓" : "+"}
+                  </button>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      )}
 
     </div>
 

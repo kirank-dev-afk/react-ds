@@ -7,18 +7,101 @@
     align-items: center;
     gap: 25px;
     width: 100%;
+    padding: 18px 8px;
     overflow-x: auto;
     overflow-y: hidden;
 
     scrollbar-width: none;
     -ms-overflow-style: none;
 }
+.movie-item{
+    position: relative;
+    flex-shrink: 0;
+    transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
+}
+.movie-item:hover{
+    transform: scale(1.06);
+}
 .list img{
     height: 350px;
     width: 250px;
     object-fit: contain;
+    cursor: pointer;
+    display: block;
+    transition: filter 0.25s ease;
 }
-.list img:hover{
-    transform: scale(1.1);
-    transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
+.movie-item:hover img{
+    filter: brightness(0.6);
+}
+.watch-btn{
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(6px);
+    z-index: 2;
+    background-color: red;
+    color: #ffffff;
+    border: none;
+    border-radius: 24px;
+    padding: 10px 22px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.75);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease, background-color 0.2s ease;
+}
+.movie-item:hover .watch-btn,
+.movie-item:focus-within .watch-btn{
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(-50%) translateY(0);
+}
+.watch-btn:hover{
+    background-color: #cc0000;
+}
+.mylist-btn{
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 2;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid #ffffff;
+    background-color: rgba(0, 0, 0, 0.75);
+    color: #ffffff;
+    font-size: 18px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+}
+.mylist-btn.added,
+.mylist-btn:hover{
+    background-color: red;
+    border-color: red;
+}
+.rating-badge{
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 2;
+    background-color: rgba(0, 0, 0, 0.8);
+    color: #22c55e;
+    border: 1px solid rgba(34, 197, 94, 0.6);
+    border-radius: 14px;
+    padding: 4px 10px;
+    font-size: 13px;
+    font-weight: 600;
+    pointer-events: none;
+}
+.empty-state{
+    color: #aaaaaa;
+    font-size: 18px;
+    margin-top: 12px;
 }
